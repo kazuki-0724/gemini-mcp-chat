@@ -64,6 +64,14 @@ build/       # ビルド成果物
 - @google/generative-ai
 - electron-builder
 
+## MCPツールを追加する場合
+
+mcpClient／apiClientにツールを追加する。
+
+- mcpClient：ローカルで処理しきれるツールを定義する。
+- apiClient：外部APIを利用するツールを定義する。
+- toolHandler：追加したツールを登録する。
+
 ## 注意事項
 
 - APIキーはメモリ保持のみで、ファイル保存はしません。

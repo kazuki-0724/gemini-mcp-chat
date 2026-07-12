@@ -5,7 +5,10 @@
   "main": "src/main/index.js",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --win"
+    "build": "electron-builder --win",
+    "dev": "concurrently \"vite\" \"wait-on tcp:5173 && electron .\"",
+    "build:vue": "vite build",
+    "postinstall": "electron-rebuild"
   },
   "build": {
     "appId": "com.waju.gemini-mcp-app",
@@ -18,10 +21,19 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "@google/generative-ai": "^0.24.1"
+    "@google/generative-ai": "^0.24.1",
+    "better-sqlite3": "^12.11.1",
+    "pinia": "^3.0.4",
+    "vue": "^3.5.39",
+    "vue-router": "^5.1.0"
   },
   "devDependencies": {
+    "@electron/rebuild": "^4.2.0",
+    "@vitejs/plugin-vue": "^6.0.7",
+    "concurrently": "^10.0.3",
     "electron": "^43.0.0",
-    "electron-builder": "^26.15.3"
+    "electron-builder": "^26.15.3",
+    "vite": "^8.1.4",
+    "wait-on": "^9.0.10"
   }
 }
